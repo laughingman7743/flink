@@ -18,8 +18,7 @@
 
 package org.apache.flink.formats.protobuf;
 
-import org.apache.flink.formats.protobuf.testproto.TimestampTest;
-import org.apache.flink.table.data.MapData;
+import org.apache.flink.formats.protobuf.testproto.TestTimestamp.TimestampTest;
 import org.apache.flink.table.data.RowData;
 
 import com.google.protobuf.Timestamp;
@@ -27,6 +26,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 
+/** Test conversion of proto timestamp data to flink internal data. */
 public class TimestampToRowTest {
 
     @Test
@@ -38,10 +38,8 @@ public class TimestampToRowTest {
         RowData row =
                 ProtobufTestHelper.pbBytesToRow(TimestampTest.class, timestampTest.toByteArray());
 
-        MapData map = row.getMap(0);
-        assertEquals("seconds", map.keyArray().getString(0));
-        assertEquals(1672498800, map.valueArray().getLong(0));
-        assertEquals("nanos", map.keyArray().getString(1));
-        assertEquals(123, map.valueArray().getInt(1));
+        RowData rowData = row.getRow(0, 2);
+        assertEquals(1672498800, rowData.getLong(0));
+        assertEquals(123, rowData.getInt(1));
     }
 }

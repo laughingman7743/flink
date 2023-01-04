@@ -36,7 +36,15 @@ public class PbFormatUtils {
             return parentJavaFullName + "." + descriptor.getName();
         } else {
             // top level message
-            return outerProtoName + descriptor.getName();
+            if (descriptor.getFile().getOptions().getJavaMultipleFiles()) {
+                String javaPackageName = descriptor.getFile().getOptions().getJavaPackage();
+                if (javaPackageName.isEmpty()) {
+                    javaPackageName = descriptor.getFile().getPackage();
+                }
+                return javaPackageName + "." + descriptor.getName();
+            } else {
+                return outerProtoName + descriptor.getName();
+            }
         }
     }
 
